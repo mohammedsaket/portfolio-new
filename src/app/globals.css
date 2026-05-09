@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #f4f4f5;
+  --card: rgb(9 9 11 / 0.55);
+  --card-foreground: #f4f4f5;
+  --popover: #09090b;
+  --popover-foreground: #f4f4f5;
+
+  --primary: #e4e4e7;
+  --primary-foreground: #09090b;
+
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+
+  /* shadcn "muted" surface + text pair */
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: rgb(129 140 248 / 0.55);
+
+  --glow: rgb(59 130 246 / 0.12);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight 2s ease 0.75s forwards;
+}
+
+.loader {
+  animation: loader-spin 0.85s linear infinite;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100%;
+  overflow-x: hidden;
+  /* iOS: avoid horizontal rubber-band from wide children */
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-gradient {
+  background-image:
+    radial-gradient(900px circle at 10% 12%, rgb(99 102 241 / 0.12), transparent 52%),
+    radial-gradient(760px circle at 88% 20%, rgb(59 130 246 / 0.1), transparent 46%),
+    linear-gradient(180deg, rgb(3 7 18 / 0.22) 0%, rgb(9 9 11 / 0.16) 46%, rgb(3 7 18 / 0.22) 100%);
+  background-repeat: no-repeat;
+}
+
+.section-gradient-alt {
+  background-color: var(--background);
+}
+
+::selection {
+  background: rgb(59 130 246 / 0.35);
+  color: #fafafa;
+}
