@@ -54,10 +54,10 @@ export function ProjectsGallerySection() {
     if (!activeProject) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveProjectIndex(null);
-      if (event.key === "ArrowRight") {
+      if (event.key === "ArrowRight" && activeProject.images.length > 0) {
         setActiveMediaIndex((prev) => (prev + 1) % activeProject.images.length);
       }
-      if (event.key === "ArrowLeft") {
+      if (event.key === "ArrowLeft" && activeProject.images.length > 0) {
         setActiveMediaIndex(
           (prev) => (prev - 1 + activeProject.images.length) % activeProject.images.length,
         );
@@ -217,6 +217,7 @@ export function ProjectsGallerySection() {
                   )}
                 </div>
 
+                {activeProject.images.length > 0 ? (
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   {activeProject.images.map((mediaPath, index) => (
                     <button
@@ -246,6 +247,7 @@ export function ProjectsGallerySection() {
                     </button>
                   ))}
                 </div>
+                ) : null}
               </div>
 
               <div className="space-y-4">
@@ -258,6 +260,16 @@ export function ProjectsGallerySection() {
                 <p className="text-sm leading-relaxed text-zinc-300">
                   {activeProject.description}
                 </p>
+                {activeProject.liveUrl ? (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex text-sm font-semibold text-indigo-200 hover:text-white"
+                  >
+                    Open live site →
+                  </a>
+                ) : null}
                 <div className="flex flex-wrap gap-2 pt-1">
                   {activeProject.skills.map((skill) => (
                     <span

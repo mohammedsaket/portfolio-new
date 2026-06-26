@@ -4,9 +4,42 @@ export type ShowcaseProject = {
   role: string;
   images: string[];
   skills: string[];
+  liveUrl?: string;
 };
 
 export const showcaseProjects: ShowcaseProject[] = [
+  {
+    title: "BuildZero",
+    description:
+      "A SaaS idea validation platform for indie founders to evaluate ideas before writing code. Provides curated idea libraries, validation reports with demand and competition analysis, a daily high-quality idea pick, and founder tools—copy generators, positioning aids, and market calculators—so users can decide what's worth building in minutes, not weeks.",
+    role: "Founder",
+    liveUrl: "https://buildzero.studio/",
+    images: [
+      "/assets/project8/File1.png",
+      "/assets/project8/File2.png",
+      "/assets/project8/File3.png",
+      "/assets/project8/File4.png",
+      "/assets/project8/File5.png",
+      "/assets/project8/File6.png",
+    ],
+    skills: ["Next.js", "React", "TypeScript", "SaaS", "AI"],
+  },
+  {
+    title: "Best AI Agents",
+    description:
+      "A curated AI agent directory that researches, compares, and ranks the best AI agents every day across coding, research, design, marketing, automation, finance, and productivity. Features editorial reviews with pros and cons, side-by-side comparisons, daily top-10 rankings, and trending discovery—helping users find verified agents backed by hands-on evaluation.",
+    role: "Founder",
+    liveUrl: "https://best-ai-agents-five.vercel.app/",
+    images: [
+      "/assets/project9/File1.png",
+      "/assets/project9/File2.png",
+      "/assets/project9/File3.png",
+      "/assets/project9/File4.png",
+      "/assets/project9/File5.png",
+      "/assets/project9/File6.png",
+    ],
+    skills: ["Next.js", "React", "TypeScript", "AI", "SEO"],
+  },
   {
     title: "AI-Powered Voice Sales Assistant",
     description:

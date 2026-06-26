@@ -20,6 +20,8 @@ export const metadata = buildPageMeta({
 export default function ProjectsPage() {
   return (
     <main className="flex flex-col">
+      <ProjectsGallerySection />
+
       <section className="section-gradient-alt px-4 py-16 sm:px-5 sm:py-20">
         <div className="mx-auto w-full max-w-6xl">
           <SectionHeading
@@ -76,8 +78,6 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-
-      <ProjectsGallerySection />
     </main>
   );
 }

@@ -29,9 +29,9 @@ export default function HomePage() {
         <ScrollResetOnLoad />
         <JsonLd data={buildHomeJsonLd()} />
         <HeroSection />
+        <FeaturedProjectsSection />
         <AboutPreviewSection />
         <ExpertiseSection />
-        <FeaturedProjectsSection />
         <ExperienceTimelineSection />
         <HowIWorkSection />
         {/* <ProcessSection /> */}
